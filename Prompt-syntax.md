@@ -14,7 +14,7 @@ It is possible to chose one of these interpolation functions when using multiple
 
 - `linear` : interpolate linearly between the embeddings corresponding to each prompt
 - `catmull` : sample an embeddings multidimensional curve that passes through the embeddings corresponding to each prompt in order
-- `bezier` : use the embedding corresponding to each prompt as a control point of a multidimensional bezier curve.
+- `bezier` : use the embeddings corresponding to each prompt as a control point of a multidimensional bezier curve.
 
 By default, the interpolation is linear. To specify the function, write its name as an additional argument to the interpolation expression. For example, this is how to interpolate from `from` to `to` from steps `4` to `9` using a `catmull` curve in embeddings space (note the additional `:catmull` text after the steps list):
 
