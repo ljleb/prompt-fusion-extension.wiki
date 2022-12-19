@@ -1,6 +1,6 @@
 # Prompt Interpolation
 
-*Original text from [AUTOMATIC webui wiki](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#prompt-editing)*
+*Original wiki text from [AUTOMATIC webui wiki](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#prompt-editing)*
 
 Prompt interpolation makes it possible to interpolate between the embeddings of multiple prompts over time. The syntax is a list of texts followed by a list of step numbers after which each text is to be found during the sampling process:
 
