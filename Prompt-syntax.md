@@ -46,22 +46,16 @@ Example: `a [fantasy:cyberpunk:12,16] landscape`
 Here's a more complex example with multiple texts:
 
 ```
-fantasy landscape with a [mountain:lake:0.25] and [an oak:a christmas tree:0.75][ in foreground::0.6][ in background:0.25] [shoddy:masterful:0.5] (sampler has 100 steps)
+[exploding huge bright fire ball in the night sky
+:a magical landscape filled with fairies and dragons
+:a mysterious and menacing medieval landscape
+:-1,0,18
+:catmull]
 ```
 
-- at start, fantasy landscape with a mountain and an oak in foreground shoddy
-- after step 25, fantasy landscape with a lake and an oak in foreground in background shoddy
-- after step 50, fantasy landscape with a lake and an oak in foreground in background masterful
-- after step 60, fantasy landscape with a lake and an oak in background masterful
-- after step 75, fantasy landscape with a lake and a christmas tree in background masterful
+(sampler has 20 steps)
 
-The picture at the top was made with the prompt:
-
-```
-Official portrait of a smiling world war ii general, [male:female:0.99], cheerful, happy,
-detailed face, 20th century, highly detailed, cinematic lighting, digital art painting by Greg Rutkowski's
-```
-
-And the number 0.99 is replaced with whatever you see in column labels on the image.
-
-The last column in the picture is [male:female:0.0], which essentially means that you are asking the model to draw a female from the start, without starting with a male general, and that is why it looks so different from others.
+- at start (after step -1, so step 0), `exploding huge bright fire ball in the night sky`
+- after step 0 (so at step 1), `a magical landscape filled with fairies and dragons`
+- between step 1 and step 19 (both excluded), sample the catmull curve passing by all prompt embeddings from `t=1/19` to `t=19/19`
+- after step 18 (so at step 19), `a mysterious and menacing medieval landscape`
