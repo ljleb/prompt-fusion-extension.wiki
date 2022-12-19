@@ -39,7 +39,7 @@ Example: `a [fantasy:cyberpunk:12,16] landscape`
 - At start, the model will be drawing a fantasy landscape.
 - After step 12 (so at step 13) the prompt starts including fantasy.
 - Between step 13 and step 17, the embeddings corresponding to `fantasy` and `cyberpunk` are interpolated linearly. For example:
-    - At step 15, the embeddings corresponding to the interpolation expression will be `.5*embeddings('fantasy') + .75*embeddings('cyberpunk')`.
+    - At step 15, the embeddings corresponding to the interpolation expression will be `.5*embeddings('fantasy') + .5*embeddings('cyberpunk')`.
     - At step 16, the embeddings corresponding to the interpolation expression will be `.25*embeddings('fantasy') + .75*embeddings('cyberpunk')`.
 - After step 16 (so at step 17), it will switch to drawing a cyberpunk landscape, continuing from where it stopped with fantasy.
 
