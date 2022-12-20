@@ -29,10 +29,10 @@ Here is an example with prompts `p1`, `p2`, `p3` at steps `0`, `1`, `9` using `c
 Corner cases:
 
 - `[to:when]` - adds `to` to the prompt after a fixed number of steps (`when`)
-- `[from::last]` - removes `from` from the prompt after a fixed number of steps (`last`)
+- `[from::when]` - removes `from` from the prompt after a fixed number of steps (`when`)
 - `[from:to:when]` - starts with `from` and switches to `to` after a fixed number of steps (`when`)
 - `[text:when,last]` - equivalent to `[[text:when]::last]` ; only add `text` to the prompt after `when` and remove it after `last`
-- `[a:b:,last]` - same as `[a:b:-1,last]` ; interpolate from `a` to `b` from the beginning of the sampling process to `last`
+- `[a:b:,when]` - same as `[a:b:-1,when]` ; interpolate from `a` to `b` from the beginning of the sampling process to `when`
 - `[a:b:when,]` - same as `[a:b:when,total]` where `total` is the total number of steps of the sampling process
 - `[a:b:,]` - same as `[a:b:-1,total]` ; interpolate during the whole sampling process from `a` to `b`
 
