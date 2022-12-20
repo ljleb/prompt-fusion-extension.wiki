@@ -15,7 +15,7 @@ In case there are more than 2 prompts used in the interpolation, one of the foll
 
 - `linear` : interpolate linearly between the embeddings corresponding to each prompt
 - `catmull` : an artificial embeddings is created at each step that follows a catmull-rom curve that passes through all prompts' embeddings
-- `bezier` : an artificial embeddings is created at each step that follows a bezier curve with ever prompt embedding used as a control point
+- `bezier` : an artificial embeddings is created at each step that follows a bezier curve with every prompt embedding used as a control point
 
 By default, the interpolation curve is linear. If you want to use another function, write its name as an additional argument to the interpolation expression.  
 Here is an example with prompts `[p1, p2, p3]`, at steps `[0, 1, 9]`, and with `catmull` as the curve type:
