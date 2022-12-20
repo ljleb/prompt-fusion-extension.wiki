@@ -2,27 +2,29 @@
 
 *Original wiki text from [AUTOMATIC webui wiki](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#prompt-editing)*
 
-Prompt interpolation makes it possible to interpolate between the embeddings of multiple prompts over time. The syntax is a list of texts followed by a list of step numbers at which each text is to be found during the sampling process:
+Prompt interpolation makes it possible to interpolate between the embeddings of multiple prompts over time. The syntax is a list of prompts followed by a list of step numbers. The numbers indicate the specific steps at which every prompt should be used:
 
 ```
 [prompt1:prompt2:prompt3:...:when1,when2,when3,...]
 ```
 
-`prompt1`, `prompt2`, `prompt3` and so on are arbitrary texts, and `when1`, `when2`, `when3` and so on are numbers that indicate how late in the sampling cycle should each prompt be used. A smaller number has a bigger impact on the structure and placement of all objects in the final image. A greater number will have a more fine-grained impact on the whole picture, affecting mainly the specific details and features of all objects.
+`prompt1`, `prompt2`, `prompt3` and so on are separate prompts, and `when1`, `when2`, `when3` and so on are numbers that indicate at which steps every prompt should be used. If the sampling step is in-between `when1` and `when2`, for example, then an embedding that is a weighted average of both `when1` and `when2` is used instead.  
+A smaller number for `whenN` has a bigger impact on the structure and placement of all objects in the final image, because it will be sampled earlier. A greater number will have a more fine-grained impact on the whole picture, affecting mainly the specific details and features of the image.
 
-It is possible to chose one of these interpolation functions when using multiple prompts and step numbers:
+In case there are more than 2 prompts used in the interpolation, one of the following interpolation curves can be used to interpolate between the embeddings of the prompts:
 
 - `linear` : interpolate linearly between the embeddings corresponding to each prompt
-- `catmull` : sample an embeddings multidimensional curve that passes through the embeddings corresponding to each prompt in order
-- `bezier` : use the embeddings corresponding to each prompt as a control point of a multidimensional bezier curve.
+- `catmull` : the embedding used at each step will follow a catmull curve that passes through all prompts' embeddings
+- `bezier` : the embedding used at each step will follow a bezier curve with ever prompt embedding as a control point
 
-By default, the interpolation is linear. To specify the function, write its name as an additional argument to the interpolation expression. For example, this is how to interpolate from `from` to `to` from steps `4` to `9` using a `catmull` curve in embeddings space (note the additional `:catmull` text after the steps list):
+By default, the interpolation curve is linear. If you want to use another function, write its name as an additional argument to the interpolation expression.  
+Here is an example with prompts `[p1, p2, p3]`, at steps `[0, 1, 9]`, and with `catmull` as the curve type:
 
 ```
-[from:to:4,9:catmull]
+[p1:p2:p3:-1,0,8:catmull]
 ```
 
-**Please note that step numbers are all off by one `n-1` to support integration with existing prompts for [AUTOMATIC webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui).**
+**Please note that step numbers are off by one `n-1` to stay coherent with the existing prompt features for [AUTOMATIC webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui).**
 
 Corner cases:
 
