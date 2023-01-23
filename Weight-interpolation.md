@@ -1,4 +1,12 @@
-Using `()` in the prompt increases the model's attention to enclosed words, and `[]` decreases it. You can combine multiple modifiers:
+Weight interpolation extends the weight syntax `(...)` in the prompt to vary the weight of enclosed words over time. The syntax is:
+
+```
+(prompt:begin,end)
+```
+
+where `begin` is how much to weight the enclosed text at the beginning of the sampling process, and where `end` is how much to weight the enclosed text at the end of the sampling process.
+
+Note that The interpolation always starts weighting with `begin` and ends with `end`, regardless of whether it is located inside [prompt editing](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#prompt-editing). I think this makes it easier to maintain the prompt when tweaking prompts.
 
 Cheat sheet (assuming 20 sampler steps):
 
