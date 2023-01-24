@@ -31,7 +31,6 @@ Corner cases:
 - `[to:when]` - adds `to` to the prompt after a fixed number of steps (`when`)
 - `[from::when]` - removes `from` from the prompt after a fixed number of steps (`when`)
 - `[from:to:when]` - starts with `from` and switches to `to` after a fixed number of steps (`when`)
-- `[text:when,last]` - equivalent to `[[text:when]::last]` ; only add `text` to the prompt after `when` and remove it after `last`
 - `[a:b:,when]` - same as `[a:b:-1,when]` ; interpolate from `a` to `b` from the beginning of the sampling process to `when`
 - `[a:b:when,]` - same as `[a:b:when,total]` where `total` is the total number of steps of the sampling process
 - `[a:b:,]` - same as `[a:b:-1,total]` ; interpolate during the whole sampling process from `a` to `b`
@@ -51,13 +50,13 @@ Here's a more complex example with multiple texts:
 [exploding huge bright fire ball in the night sky
 :a magical landscape filled with fairies and dragons
 :a mysterious and menacing medieval landscape
-:-1,0,18
+:,0,18
 :catmull]
 ```
 
 (sampler has 20 steps)
 
-- at start (after step -1, so step 0), `exploding huge bright fire ball in the night sky`
+- at start (after step -1 (since it is omitted), so step 0), `exploding huge bright fire ball in the night sky`
 - after step 0 (so at step 1), `a magical landscape filled with fairies and dragons`
 - between step 1 and step 19 (both excluded), sample the catmull curve passing by all prompt embeddings from `t=1/19` to `t=19/19`
 - after step 18 (so at step 19), `a mysterious and menacing medieval landscape`
