@@ -21,7 +21,7 @@ By default, the interpolation curve is linear. If you want to use another functi
 Here is an example with prompts `p1`, `p2`, `p3` at steps `0`, `1`, `9` using `catmull` as the curve type:
 
 ```
-[p1:p2:p3:,0,8:catmull]
+[p1:p2:p3:-1,0,8:catmull]
 ```
 
 **Please note that step numbers are off by one `n-1` to stay coherent with the existing prompt features for [AUTOMATIC webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui).**
