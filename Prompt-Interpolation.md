@@ -12,7 +12,7 @@ A smaller number for `whenN` has a bigger impact on the structure and placement 
 
 Note also that the further away the embeddings of the prompts are, the more sampling steps is required to get good results.
 
-In case there are more than 2 prompts used in the interpolation, one of the following interpolation curves can be used to interpolate between the embeddings of the prompts:
+In case there are at least 3 prompts used in the interpolation, one of the following interpolation curves can be used to interpolate between the embeddings of the prompts:
 
 - `linear` : interpolate linearly between the embeddings corresponding to each prompt
 - `catmull` : an artificial embeddings is created at each step that follows a catmull-rom curve that passes through all prompts' embeddings
