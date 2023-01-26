@@ -32,7 +32,7 @@ Corner cases:
 - `[to:when]` - adds `to` to the prompt after a fixed number of steps (`when`)
 - `[from::when]` - removes `from` from the prompt after a fixed number of steps (`when`)
 - `[from:to:when]` - starts with `from` and switches to `to` after a fixed number of steps (`when`)
-- `[a:b:from,to]` - interpolate from `a` to `b` from `from` to `to`
+- `[a:b:from,to]` - interpolate from `a` to `b` starting at step `from` and stopping at step `to`
 - `[a:b:,when]` - same as `[a:b:-1,when]` ; interpolate from `a` to `b` from the beginning of the sampling process to `when`
 - `[a:b:when,]` - same as `[a:b:when,total]` where `total` is the total number of steps of the sampling process
 - `[a:b:,]` - same as `[a:b:-1,total]` ; interpolate during the whole sampling process from `a` to `b`
