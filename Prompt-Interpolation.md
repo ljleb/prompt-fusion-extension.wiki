@@ -6,8 +6,11 @@ Prompt interpolation makes it possible to interpolate between the embeddings of 
 [prompt1:prompt2:prompt3:...:when1,when2,when3,...]
 ```
 
-`prompt1`, `prompt2`, `prompt3` and so on are separate prompts, and `when1`, `when2`, `when3` and so on are numbers that indicate at which steps which prompt should be used. If the sampling step is in-between `when1` and `when2`, for example, then an embedding that is a weighted average of both `when1` and `when2` is used instead.  
+`prompt1`, `prompt2`, `prompt3` and so on are separate prompts, and `when1`, `when2`, `when3` and so on are numbers that indicate at which steps which prompt should be used. If the sampling step is in-between `when1` and `when2`, for example, then an embedding that is a weighted average of both `when1` and `when2` is used instead.
+
 A smaller number for `whenN` has a bigger impact on the structure and placement of all objects in the final image, because it will be sampled earlier. A greater number will have a more fine-grained impact on the whole picture, affecting mainly the specific details and features of the image.
+
+Note also that the further away the embeddings of the prompts are, the more sampling steps is required to get good results.
 
 In case there are more than 2 prompts used in the interpolation, one of the following interpolation curves can be used to interpolate between the embeddings of the prompts:
 
