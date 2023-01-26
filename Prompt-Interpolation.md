@@ -59,7 +59,10 @@ masterpiece, best quality,
 
 (sampler has 20 steps)
 
-- at start (after step -1 (since it is omitted), so step 0), `masterpiece, best quality, exploding huge bright fire ball in the night sky`
-- after step 0 (so at step 1), `masterpiece, best quality, a magical landscape filled with fairies and dragons`
+- at start (after step -1 (since it is omitted), so step 0):
+   - `masterpiece, best quality, exploding huge bright fire ball in the night sky`
+- after step 0 (so at step 1):
+   - `masterpiece, best quality, a magical landscape filled with fairies and dragons`
 - between step 1 and step 19 (both excluded), sample the catmull curve passing by all prompt embeddings from `t=1/19` to `t=19/19`
-- after step 18 (so at step 19), `masterpiece, best quality, a mysterious and menacing medieval landscape`
+- after step 18 (so at step 19):
+   - `masterpiece, best quality, a mysterious and menacing medieval landscape`
