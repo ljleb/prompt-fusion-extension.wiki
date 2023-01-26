@@ -49,6 +49,7 @@ Example: `a [fantasy:cyberpunk:12,16] landscape`
 Here's a more complex example with multiple texts:
 
 ```
+masterpiece, best quality,
 [exploding huge bright fire ball in the night sky
 :a magical landscape filled with fairies and dragons
 :a mysterious and menacing medieval landscape
@@ -58,7 +59,7 @@ Here's a more complex example with multiple texts:
 
 (sampler has 20 steps)
 
-- at start (after step -1 (since it is omitted), so step 0), `exploding huge bright fire ball in the night sky`
-- after step 0 (so at step 1), `a magical landscape filled with fairies and dragons`
+- at start (after step -1 (since it is omitted), so step 0), `masterpiece, best quality, exploding huge bright fire ball in the night sky`
+- after step 0 (so at step 1), `masterpiece, best quality, a magical landscape filled with fairies and dragons`
 - between step 1 and step 19 (both excluded), sample the catmull curve passing by all prompt embeddings from `t=1/19` to `t=19/19`
-- after step 18 (so at step 19), `a mysterious and menacing medieval landscape`
+- after step 18 (so at step 19), `masterpiece, best quality, a mysterious and menacing medieval landscape`
