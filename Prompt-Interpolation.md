@@ -15,8 +15,8 @@ Note also that the further away the embeddings of the prompts are, the more samp
 In case there are at least 3 prompts used in the interpolation, one of the following interpolation curves can be used to interpolate between the embeddings of the prompts:
 
 - `linear` : interpolate linearly between the embeddings corresponding to each prompt
-- `catmull` : an artificial embeddings is created at each step that follows a catmull-rom curve that passes through all prompts' embeddings
-- `bezier` : an artificial embeddings is created at each step that follows a bezier curve with every prompt embedding used as a control point
+- `catmull` : an artificial embeddings is created at each step that follows a [catmull-rom](https://en.wikipedia.org/wiki/Centripetal_Catmull%E2%80%93Rom_spline) curve that passes through all prompts' embeddings
+- `bezier` : an artificial embeddings is created at each step that follows a [bezier](https://en.wikipedia.org/wiki/B%C3%A9zier_curve) curve with every prompt embedding used as a control point
 
 By default, the interpolation curve is linear. If you want to use another function, write its name as an additional argument to the interpolation expression.  
 Here is an example with prompts `p1`, `p2`, `p3` at steps `0`, `1`, `9` using `catmull` as the curve type:
