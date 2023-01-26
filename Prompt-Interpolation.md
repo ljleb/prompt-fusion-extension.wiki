@@ -37,14 +37,14 @@ Corner cases:
 - `[a:b:when,]` - same as `[a:b:when,total]` where `total` is the total number of steps of the sampling process
 - `[a:b:,]` - same as `[a:b:-1,total]` ; interpolate during the whole sampling process from `a` to `b`
 
-Example: `a [fantasy:cyberpunk:12,16] landscape`
+Example: `a [fantasy:cyberpunk:3,7] landscape`
 
 - At start, the model will be drawing a fantasy landscape.
-- After step 12 (so at step 13) the prompt starts including fantasy.
-- Between step 13 and step 17, the embeddings corresponding to `fantasy` and `cyberpunk` are interpolated linearly. For example:
-    - At step 15, the embeddings corresponding to the interpolation expression will be `.5*embeddings('fantasy') + .5*embeddings('cyberpunk')`.
-    - At step 16, the embeddings corresponding to the interpolation expression will be `.25*embeddings('fantasy') + .75*embeddings('cyberpunk')`.
-- After step 16 (so at step 17), it will switch to drawing a cyberpunk landscape, continuing from where it stopped at step 16.
+- After step 3 (so at step 4) the prompt starts including fantasy.
+- Between step 4 and step 8, the embeddings corresponding to `fantasy` and `cyberpunk` are interpolated linearly. For example:
+    - At step 6, the embeddings corresponding to the interpolation expression will be `.5*embeddings('fantasy') + .5*embeddings('cyberpunk')`.
+    - At step 7, the embeddings corresponding to the interpolation expression will be `.25*embeddings('fantasy') + .75*embeddings('cyberpunk')`.
+- After step 7 (so at step 8), it will switch to drawing a cyberpunk landscape, continuing from where it stopped at step 7.
 
 Here's a more complex example with multiple texts:
 
