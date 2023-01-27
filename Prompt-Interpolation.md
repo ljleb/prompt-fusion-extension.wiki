@@ -27,6 +27,8 @@ Here is an example with prompts `p1`, `p2`, `p3` at steps `0`, `1`, `9` using `c
 
 **Please note that step numbers are off by one `n-1` to stay coherent with the existing prompt features for [AUTOMATIC webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui).**
 
+It is also possible to use step values between 0 and 1 to indicate a ratio of the total number of samples. For example, if the total number of steps is 20, `[a:b: .25, .75]` will start interpolating at step 5 and stop at step 15.
+
 Corner cases:
 
 - `[to:when]` - adds `to` to the prompt after a fixed number of steps (`when`)
