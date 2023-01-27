@@ -10,7 +10,7 @@ Prompt interpolation makes it possible to interpolate between the embeddings of 
 
 A smaller number for `whenN` has a bigger impact on the structure and placement of all objects in the final image, because it will be sampled earlier. A greater number will have a more fine-grained impact on the whole picture, affecting mainly the specific details and features of the image.
 
-Note also that the further away the interpolated embeddings are, the more sampling steps is required to get good results.
+Note also that the further away the interpolated embeddings are from each other, the more sampling steps is required to get good results.
 
 In case there are at least 3 prompts used in the interpolation, one of the following interpolation curves can be used to interpolate between the embeddings of the prompts:
 
