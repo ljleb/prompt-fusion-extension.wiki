@@ -40,10 +40,10 @@ Corner cases:
 Example: `a [fantasy:cyberpunk:3,7] landscape`
 
 - At start, the model will be drawing a fantasy landscape.
-- After step 3 (so at step 4) the prompt starts including fantasy.
-- Between step 4 and step 8, the embeddings corresponding to `fantasy` and `cyberpunk` are interpolated linearly. For example:
-    - At step 6, the embeddings corresponding to the interpolation expression will be `.5*embeddings('fantasy') + .5*embeddings('cyberpunk')`.
-    - At step 7, the embeddings corresponding to the interpolation expression will be `.25*embeddings('fantasy') + .75*embeddings('cyberpunk')`.
+- After step 3 (so at step 4) still only includes fantasy.
+- Between step 4 (inclusive) and step 8 (exclusive), the embeddings corresponding to `fantasy` and `cyberpunk` are interpolated linearly. For example:
+    - At step 6, the embeddings corresponding to the interpolation expression will be `.5*embeddings('a fantasy landscape') + .5*embeddings('a cyberpunk landscape')`.
+    - At step 7, the embeddings corresponding to the interpolation expression will be `.25*embeddings('a fantasy landscape') + .75*embeddings('a cyberpunk landscape')`.
 - After step 7 (so at step 8), it will switch to drawing a cyberpunk landscape, continuing from where it stopped at step 7.
 
 Here's a more complex example with multiple texts:
