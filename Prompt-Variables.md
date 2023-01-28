@@ -59,3 +59,17 @@ wearing a necktie,
 dancing,
 :1)
 ```
+
+## weight variables
+
+You can also use variables instead of weights. For example:
+
+```
+$tree_weight = 1.3
+
+a gigantic sparkling (christmas tree:$tree_weight),
+in the middle of times squares,
+golden hour, busy hour,
+(christmas tree balls:$tree_weight),
+massive crowd of pedestrians
+```
