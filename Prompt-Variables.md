@@ -6,6 +6,8 @@ Here is how you define a variable:
 $label_name = here is my prompt! 
 ```
 
+The following section will cover how to use them.
+
 ### Examples of usage
 
 To use it in your prompt, just write the label name. (Note that you HAVE to define the label before using it in your prompt!) For instance:
