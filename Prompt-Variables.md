@@ -1,4 +1,4 @@
-A prompt variable is a syntax construct that allows part of a prompt to be stored under a label. It allows you to reuse subsections of a prompt without having to repeat yourself.
+A prompt variable is a prompt element that allows part of a prompt to be stored under a label. It allows you to reuse parts of a prompt without having to repeat yourself.
 
 Here is how you define a variable:
 
