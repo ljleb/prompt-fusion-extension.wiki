@@ -1,6 +1,6 @@
 A prompt variable is a syntax construct that allows part of a prompt to be stored under a label. It allows you to reuse subsections of a prompt without having to repeat yourself.
 
-For example, here is how you define a variable:
+Here is how you define a variable:
 
 ```
 $label_name = here is my prompt! 
