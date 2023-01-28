@@ -45,8 +45,8 @@ Example: `a [fantasy:cyberpunk:3,7] landscape`
 - After step 3 (so at step 4) still only includes fantasy.
 - Between step 4 (exclusive) and step 8 (exclusive), the embeddings corresponding to `fantasy` and `cyberpunk` are interpolated linearly:
     - At step 5, the embeddings corresponding to the interpolation expression will be `.75*embeddings('a fantasy landscape') + .25*embeddings('a cyberpunk landscape')`.
-    - At step 6, the embeddings corresponding to the interpolation expression will be `.5*embeddings('a fantasy landscape') + .5*embeddings('a cyberpunk landscape')`.
-    - At step 7, the embeddings corresponding to the interpolation expression will be `.25*embeddings('a fantasy landscape') + .75*embeddings('a cyberpunk landscape')`.
+    - At step 6, it will be `.5*embeddings('a fantasy landscape') + .5*embeddings('a cyberpunk landscape')`.
+    - At step 7, it will be `.25*embeddings('a fantasy landscape') + .75*embeddings('a cyberpunk landscape')`.
 - After step 7 (so at step 8), it will switch to drawing a cyberpunk landscape, continuing from where it stopped at step 7.
 
 Here's a more complex example with multiple texts:
