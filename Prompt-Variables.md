@@ -39,7 +39,7 @@ This will be translated into:
 superb picture of a man wearing a blue jacket and blue jeans
 ```
 
-## variable scopes
+## Scopes
 
 You can nest prompt variable definitions into one another, like so:
 
@@ -68,9 +68,9 @@ dancing,
 :1)
 ```
 
-## weight variables
+## Weight variables
 
-You can also use variables instead of weights. For example:
+Weight variables are just normal variables but you can also put them in places where weights are expected. For example:
 
 ```
 $tree_weight = 1.3
@@ -80,4 +80,16 @@ in the middle of times squares,
 golden hour, busy hour,
 (christmas tree balls:$tree_weight),
 massive crowd of pedestrians
+```
+
+## Step index variables
+
+Step index variables are just normal variables but you can also put them in places where step indices are expected. For example:
+
+```
+$begin = 7
+$end = 13
+
+a supersonic [rocket:starship: $begin, $end] flying in the night sky,
+leaving behind [:a: $begin, $end] supersonic [boost fire:gas trail: $begin, $end]
 ```
