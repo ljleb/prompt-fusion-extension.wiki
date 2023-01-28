@@ -33,6 +33,8 @@ This will be translated into:
 superb picture of a man wearing a blue jacket and blue jeans
 ```
 
+## variable scopes
+
 You can nest prompt variable definitions into one another, like so:
 
 ```
