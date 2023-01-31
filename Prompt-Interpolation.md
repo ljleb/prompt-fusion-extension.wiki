@@ -40,7 +40,7 @@ Using multiple interpolations in the same prompt is possible. There are two ways
 You can put multiple interpolations side by side:
 
 ```
-a supersonic [ rocket : starship : 2, 4] leaving behind [ fire : gas : 1, 3]
+a supersonic [ rocket : starship : 2, 7] leaving behind [ fire : gas : 1, 3]
 ```
 
 This will create an "interpolatable embedding" that can represent all possible prompts. In this case, the possible prompts are:
