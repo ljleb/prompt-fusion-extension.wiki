@@ -12,6 +12,8 @@ A smaller number for `whenN` has a bigger impact on the structure and placement 
 
 The further away the interpolated embeddings are from each other, the more sampling steps is required to get good results.
 
+## Interpolation Functions
+
 In case there are at least 3 prompts used in the interpolation, one of the following interpolation curves can be used to interpolate between the embeddings of the prompts:
 
 - `linear` : interpolate linearly between the embeddings corresponding to each prompt
@@ -29,7 +31,30 @@ Here is an example with prompts `p1`, `p2`, `p3` at steps `0`, `1`, `9` using `c
 
 It is also possible to use step values between 0 and 1 to indicate a ratio of the total number of samples. For example, if the total number of steps is 20, `[a:b: .25, .75]` will start interpolating at step 5 (inclusive) and stop at step 15 (exclusive).
 
-Corner cases:
+## Using Multiple Interpolations
+
+Using multiple interpolations in the same prompt is possible. There are two ways to achieve this:
+
+### Concurrent Interpolations
+
+You can put multiple interpolations side by side:
+
+```
+a supersonic [ rocket : starship : 2, 4] leaving behind [ fire : gas : 1, 3]
+```
+
+This will create an "interpolatable embedding" that can represent all possible prompts. In this case, the possible prompts are:
+
+- `a supersonic`***`rocket`***`leaving behind`***`fire`***
+- `a supersonic`***`rocket`***`leaving behind`***`gas`***
+- `a supersonic`***`starship`***`leaving behind`***`fire`***
+- `a supersonic`***`starship`***`leaving behind`***`gas`***
+
+The interpolatable embedding is then sampled once for each step of the sampling process to generate the actual embeddings that will be used to produce the output image. In this case, if sampler has 10 steps (=> steps 0 to 9, all steps used are inclusive):
+
+(Please come back in a while to see an animation of the 2D interpolation.)
+
+## Corner Cases
 
 - `[to:when]` - adds `to` to the prompt after a fixed number of steps (`when`)
 - `[from::when]` - removes `from` from the prompt after a fixed number of steps (`when`)
@@ -39,7 +64,11 @@ Corner cases:
 - `[a:b:when,]` - same as `[a:b:when,total]` where `total` is the total number of steps of the sampling process
 - `[a:b:,]` - same as `[a:b:-1,total]` ; interpolate during the whole sampling process from `a` to `b`
 
-Example: `a [fantasy:cyberpunk:3,7] landscape`
+## Examples
+
+### 1.
+
+Prompt: `a [fantasy:cyberpunk:3,7] landscape`
 
 - At start, the model will be drawing a fantasy landscape.
 - After step 3 (so at step 4) still only includes fantasy.
@@ -49,7 +78,9 @@ Example: `a [fantasy:cyberpunk:3,7] landscape`
     - At step 7, it will be `.25*embeddings('a fantasy landscape') + .75*embeddings('a cyberpunk landscape')`.
 - After step 7 (so at step 8), it will switch to drawing a cyberpunk landscape, continuing from where it stopped at step 7.
 
-Here's a more complex example with multiple texts:
+### 2.
+
+Prompt:
 
 ```
 masterpiece, best quality,
