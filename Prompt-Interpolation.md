@@ -50,7 +50,7 @@ This will create an "interpolatable embedding" that can represent all possible p
 - `a supersonic`***`starship`***`leaving behind`***`fire`***
 - `a supersonic`***`starship`***`leaving behind`***`gas`***
 
-The interpolatable embedding is then sampled once for each step of the sampling process to generate the actual embeddings that will be used to produce the output image. In this case, if sampler has 10 steps (=> steps 0 to 9, all steps used are inclusive):
+The interpolatable embedding is then sampled once for each step of the sampling process to generate the actual embeddings that will be used to produce the output image. In this case, if sampler has 10 steps (=> steps 0 to 9):
 
 ![ezgif com-gif-maker(4)](https://user-images.githubusercontent.com/32277961/215915862-274164af-d69b-4bcf-8759-f95b75d99a4b.gif)
 
