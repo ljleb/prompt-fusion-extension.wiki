@@ -78,7 +78,7 @@ Prompt: `a [fantasy:cyberpunk:3,7] landscape`
     - At step 7, it will be `.25*embeddings('a fantasy landscape') + .75*embeddings('a cyberpunk landscape')`.
 - After step 7 (so at step 8), it will switch to drawing a cyberpunk landscape, continuing from where it stopped at step 7.
 
-### 2. Multiple points
+### 2. Multiple interpolation control points
 
 Prompt:
 
