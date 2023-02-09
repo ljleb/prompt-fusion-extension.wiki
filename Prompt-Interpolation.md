@@ -40,7 +40,7 @@ Using multiple interpolations in the same prompt is possible. There are two ways
 You can put multiple interpolations side by side:
 
 ```
-a supersonic [ rocket : starship : 2, 7] leaving behind [ fire : gas : 1, 3]
+a supersonic [ rocket : starship : 2, 7] leaving behind [ fire : gas : 1, 5]
 ```
 
 This will create an "interpolatable embedding" that can represent all possible prompts. In this case, the possible prompts are:
@@ -52,7 +52,7 @@ This will create an "interpolatable embedding" that can represent all possible p
 
 The interpolatable embedding is then sampled once for each step of the sampling process to generate the actual embeddings that will be used to produce the output image. In this case, if sampler has 10 steps (=> steps 0 to 9):
 
-![ezgif com-gif-maker(4)](https://user-images.githubusercontent.com/32277961/215915862-274164af-d69b-4bcf-8759-f95b75d99a4b.gif)
+![DesModder_Video_Creator(2)](https://user-images.githubusercontent.com/32277961/217927019-ae11b02e-3c53-412c-a77d-a78258bf9f57.gif)
 
 ## Corner Cases
 
