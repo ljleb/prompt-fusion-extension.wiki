@@ -54,7 +54,7 @@ The interpolatable embedding is then sampled once for each step of the sampling 
 
 ![DesModder_Video_Creator(2)](https://user-images.githubusercontent.com/32277961/217927019-ae11b02e-3c53-412c-a77d-a78258bf9f57.gif)
 
-You can use as many side-by-side interpolations as you want. Note that as of right now, `n` concurrent interpolations will generate an exponential number of possible promts (at least `O(2^n)` in time and space complexity). This means that using more than 6 or 7 concurrent interpolations will probably hang the sampling process before it even has a chance to start (and so stopping it with the "Interrupt" button will not work). On my i5-16500KF, it took ~20 seconds with 10 concurrent interpolations.
+You can use as many side-by-side interpolations as you want. Note that as of right now, `n` concurrent interpolations will generate an exponential number of possible promts (at least `O(2^n)` in time and space complexity). This means that using more than 6 or 7 concurrent interpolations will probably hang the sampling process before it even has a chance to start (and so stopping it with the "Interrupt" button will not work). On my i5-12600KF, it took ~20 seconds with 10 concurrent interpolations.
 
 ## Corner Cases
 
