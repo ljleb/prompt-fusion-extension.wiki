@@ -68,6 +68,24 @@ dancing,
 :1)
 ```
 
+## Functions
+
+You can also define functions. For example:
+
+```
+$f($a, $b) = Hello M. $a, I am $b.
+
+$f(Frank, Dan)
+$f(Dan, Frank)
+```
+
+The above example is equivalent to:
+
+```
+Hello M. Frank, I am Dan.
+Hello M. Dan, I am Frank.
+```
+
 ## Weight variables
 
 Weight variables are just normal variables but you can also put them in places where weights are expected. For example:
