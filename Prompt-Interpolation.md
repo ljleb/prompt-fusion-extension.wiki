@@ -56,6 +56,30 @@ The interpolatable embedding is then sampled once for each step of the sampling 
 
 You can use as many side-by-side interpolations as you want. Note that as of right now, `n` concurrent interpolations will generate an exponential number of possible promts (at least `O(2^n)` in time and space complexity). This means that using more than 8 or 9 concurrent interpolations will probably hang the sampling process before it even has a chance to start (and so stopping it with the "Interrupt" button will not work). On my i5-12600KF, it took ~20 seconds with 10 concurrent interpolations.
 
+### Nested interpolations
+
+You can also nest multiple interpolations:
+
+```
+a supersonic [ rocket : [ starship : massive structure : 0.1, 0.6 ] : 0.1, 0.6 ]
+```
+
+One way to understand this construction is as a linear interpolation where one of the control points is fixed (`rocket`) and the other is moving (`[ starship : massive structure : 0.1, 0.6 ]`). In fact, this is how it is computed.
+
+This feature can also be understood as some sort of generalization of a bezier curve, where each control point is arbitrarily chosen. If the points are chosen carefully, then nested interpolations can effectively be made to create a bezier curve. Using variables, it is easier to maintain recurrent step numbers and prompts.
+
+For example, these prompts are equivalent (except for differences caused by calculations precision):
+
+```
+[ a : b : c : , , : bezier]
+```
+
+```
+[ [ a : b : , ]
+: [ b : c : , ]
+: , ]
+```
+
 ## Corner Cases
 
 - `[to:when]` - adds `to` to the prompt after a fixed number of steps (`when`)
@@ -65,6 +89,8 @@ You can use as many side-by-side interpolations as you want. Note that as of rig
 - `[a:b:,when]` - same as `[a:b:-1,when]` ; interpolate from `a` to `b` from the beginning of the sampling process to `when`
 - `[a:b:when,]` - same as `[a:b:when,total]` where `total` is the total number of steps of the sampling process
 - `[a:b:,]` - same as `[a:b:-1,total]` ; interpolate during the whole sampling process from `a` to `b`
+- `[a:b:c:,,]` - conceptually equivalent to `[a:b:c:-1,(total + 1)/2 - 1,total]` ; interpolate during the whole sampling process from `a` to `b` to `c`, where `b` appears at the middle sampling step
+- `[a:b:c:d:from,,,to]` - same as `[a:b:c:d:from,when_b,when_c,to]` where `from`, `when_b`, `when_c` and `to` are evenly spaced across the sampling schedule
 
 ## Examples
 
