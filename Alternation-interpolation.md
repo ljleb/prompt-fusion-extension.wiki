@@ -4,7 +4,7 @@ Alternation interpolation makes it possible to change the pace at which [Alterna
 [prompt1|prompt2|prompt3|...:speed]
 ```
 
-`prompt1`, `prompt2`, `prompt3` and so on are separate alternative prompts, and `speed` is the speed at which to iterate over the prompts. `prompt1` will be used at the first step, then `prompt2` at the second step, then `prompt3`, etc. If speed is not an integer, then prompt interpolation is used to sample between any two consecutive alternative prompts.
+`prompt1`, `prompt2`, `prompt3` and so on are separate alternative prompts, and `speed` is the speed at which to iterate over the prompts. If speed is 1, then `prompt1` will be used at the first step, then `prompt2` at the second step, then `prompt3`, etc. If speed is not an integer, then prompt interpolation is used to sample between any two consecutive alternative prompts.
 
 In general, when using integer speeds, it is better if the speed does not have the number of alternative prompts as a prime factor. For example, a speed of 5 with 7 prompts will work well because no prompts will be omitted, whereas a speed of 3 with 6 prompts will always skip 4 of the alternative prompts.
 
