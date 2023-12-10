@@ -22,4 +22,4 @@ Here is an example with prompts `p1`, `p2`, `p3` weighted as `1`, `2`, `3`:
 - `[a:b::mean]` : same as above
 - `[a:b:c:1,1,1:mean]` : average between `a`, `b`, `c`
 - `[a:b:c::mean]` : same as above
-- `[a:b:1,4:mean]` : weighted sum between `a` (weighted as 1) and `b` (weighted as 4)
+- `[a:b:1,4:mean]` : weighted sum between `a` (weighted as 1/5) and `b` (weighted as 4/5)
