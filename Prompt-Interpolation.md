@@ -24,12 +24,12 @@ By default, the interpolation curve is linear. If you want to use another functi
 Here is an example with prompts `p1`, `p2`, `p3` at steps `0`, `1`, `9` using `catmull` as the curve type:
 
 ```
-[p1:p2:p3:-1,0,8:catmull]
+[p1 : p2 : p3 : -1, 0, 8 : catmull]
 ```
 
 **Please note that step numbers are off by one `n-1` to stay coherent with the existing prompt features for [AUTOMATIC webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#prompt-editing).**
 
-It is also possible to use step values between 0 and 1 to indicate a ratio of the total number of samples. For example, if the total number of steps is 20, `[a:b: .25, .75]` will start interpolating at step 5 (inclusive) and stop at step 15 (exclusive).
+It is also possible to use step values between 0 and 1 to indicate a ratio of the total number of samples. For example, if the total number of steps is 20, `[a : b : .25, .75]` will start interpolating at step 5 (inclusive) and stop at step 15 (exclusive).
 
 ## Using Multiple Interpolations
 
@@ -64,11 +64,11 @@ You can also nest multiple interpolations:
 a supersonic [ rocket : [ starship : massive structure : 0.1, 0.6 ] : 0.1, 0.6 ]
 ```
 
-One way to understand this construction is as a linear interpolation where one of the control points is fixed (`rocket`) and the other is moving (`[ starship : massive structure : 0.1, 0.6 ]`). In fact, this is how it is computed.
+One way to understand this construction is as a linear interpolation where one of the control points is fixed (`rocket`) and the other is moving (`[ starship : massive structure : 0.1, 0.6 ]`).
 
-This feature can also be understood as some sort of generalization of a bezier curve, where each control point is arbitrarily chosen. If the points are chosen carefully, then nested interpolations can effectively be made to create a bezier curve. Using variables, it is easier to maintain recurrent step numbers and prompts.
+This feature can also be understood as a generalization of a bezier curve, where each control point is arbitrarily chosen. If the points are chosen carefully, then nested interpolations can effectively be made to create a bezier curve.
 
-For example, these prompts are equivalent (except for differences caused by calculations precision):
+For example, these prompts are equivalent (except for differences caused by precision errors):
 
 ```
 [ a : b : c : , , : bezier]
